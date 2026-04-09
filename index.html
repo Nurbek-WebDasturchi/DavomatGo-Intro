@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DavomatGo — Aqlli Davomat Tizimi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap"
+      rel="stylesheet" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #060912;
+        --bg2: #0d1220;
+        --bg3: #131929;
+        --border: rgba(255, 255, 255, 0.07);
+        --blue: #3b82f6;
+        --purple: #8b5cf6;
+        --cyan: #06b6d4;
+        --green: #10b981;
+        --text: #f0f4ff;
+        --muted: #6b7fa3;
+        --card: rgba(255, 255, 255, 0.04);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        overflow-x: hidden;
+      }
+
+      /* ── NOISE OVERLAY ── */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.6;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 48px;
+        background: rgba(6, 9, 18, 0.8);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-logo {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 22px;
+        background: linear-gradient(135deg, var(--blue), var(--purple));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .nav-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, var(--blue), var(--purple));
+        color: #fff;
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 14px;
+        padding: 10px 22px;
+        border-radius: 100px;
+        text-decoration: none;
+        transition:
+          opacity 0.2s,
+          transform 0.2s;
+      }
+      .nav-cta:hover {
+        opacity: 0.85;
+        transform: translateY(-1px);
+      }
+
+      /* ── HERO ── */
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 120px 24px 80px;
+        overflow: hidden;
+      }
+
+      .hero-glow {
+        position: absolute;
+        width: 700px;
+        height: 700px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(59, 130, 246, 0.18) 0%,
+          transparent 70%
+        );
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -60%);
+        pointer-events: none;
+      }
+      .hero-glow2 {
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(139, 92, 246, 0.12) 0%,
+          transparent 70%
+        );
+        top: 60%;
+        left: 60%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        border-radius: 100px;
+        padding: 6px 16px;
+        font-size: 13px;
+        color: #93c5fd;
+        font-weight: 500;
+        margin-bottom: 28px;
+        animation: fadeUp 0.6s ease both;
+      }
+      .badge-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--blue);
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(0.8);
+        }
+      }
+
+      h1 {
+        font-family: "Syne", sans-serif;
+        font-size: clamp(42px, 7vw, 80px);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        max-width: 800px;
+        margin-bottom: 24px;
+        animation: fadeUp 0.6s 0.1s ease both;
+      }
+
+      h1 span {
+        background: linear-gradient(
+          135deg,
+          var(--blue) 0%,
+          var(--purple) 50%,
+          var(--cyan) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero-sub {
+        font-size: 18px;
+        color: var(--muted);
+        max-width: 520px;
+        line-height: 1.7;
+        margin-bottom: 44px;
+        animation: fadeUp 0.6s 0.2s ease both;
+      }
+
+      .hero-btns {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+        animation: fadeUp 0.6s 0.3s ease both;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: linear-gradient(135deg, var(--blue), var(--purple));
+        color: #fff;
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 16px;
+        padding: 16px 32px;
+        border-radius: 14px;
+        text-decoration: none;
+        box-shadow: 0 8px 32px rgba(59, 130, 246, 0.35);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 40px rgba(59, 130, 246, 0.45);
+      }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-family: "Syne", sans-serif;
+        font-weight: 600;
+        font-size: 16px;
+        padding: 16px 32px;
+        border-radius: 14px;
+        text-decoration: none;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.08);
+        transform: translateY(-2px);
+      }
+
+      /* ── STATS BAR ── */
+      .stats-bar {
+        display: flex;
+        justify-content: center;
+        gap: 0;
+        flex-wrap: wrap;
+        margin: 80px auto 0;
+        max-width: 800px;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        overflow: hidden;
+        background: var(--bg2);
+        animation: fadeUp 0.6s 0.4s ease both;
+      }
+
+      .stat-item {
+        flex: 1;
+        min-width: 150px;
+        padding: 28px 24px;
+        text-align: center;
+        border-right: 1px solid var(--border);
+      }
+      .stat-item:last-child {
+        border-right: none;
+      }
+
+      .stat-num {
+        font-family: "Syne", sans-serif;
+        font-size: 36px;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--blue), var(--cyan));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .stat-label {
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+
+      /* ── PHONES SHOWCASE ── */
+      .showcase {
+        padding: 100px 24px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section-label {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--blue);
+        margin-bottom: 12px;
+      }
+
+      .section-title {
+        font-family: "Syne", sans-serif;
+        font-size: clamp(28px, 4vw, 44px);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin-bottom: 16px;
+      }
+
+      .section-sub {
+        font-size: 16px;
+        color: var(--muted);
+        max-width: 480px;
+        line-height: 1.7;
+      }
+
+      /* Phone mockup */
+      .phone-grid {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 60px;
+      }
+
+      .phone-mockup {
+        position: relative;
+        width: 220px;
+        flex-shrink: 0;
+      }
+
+      .phone-frame {
+        background: #1a1f2e;
+        border: 2px solid rgba(255, 255, 255, 0.12);
+        border-radius: 36px;
+        overflow: hidden;
+        box-shadow:
+          0 24px 60px rgba(0, 0, 0, 0.6),
+          0 0 0 1px rgba(255, 255, 255, 0.05);
+        position: relative;
+      }
+
+      .phone-notch {
+        position: absolute;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 20px;
+        background: #060912;
+        border-radius: 100px;
+        z-index: 2;
+      }
+
+      .phone-frame img {
+        width: 100%;
+        display: block;
+        border-radius: 34px;
+      }
+
+      .phone-label {
+        text-align: center;
+        margin-top: 14px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      .phone-mockup:nth-child(even) {
+        margin-top: 40px;
+      }
+
+      /* ── FEATURES ── */
+      .features {
+        padding: 100px 24px;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .features-header {
+        text-align: center;
+        margin-bottom: 64px;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+      }
+
+      .feature-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 32px;
+        transition:
+          transform 0.2s,
+          border-color 0.2s,
+          background 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .feature-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.15),
+          transparent
+        );
+      }
+
+      .feature-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(59, 130, 246, 0.3);
+        background: rgba(59, 130, 246, 0.05);
+      }
+
+      .feature-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        margin-bottom: 20px;
+      }
+
+      .feature-title {
+        font-family: "Syne", sans-serif;
+        font-size: 19px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .feature-desc {
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      /* ── ROLES SECTION ── */
+      .roles {
+        padding: 100px 24px;
+        background: linear-gradient(
+          180deg,
+          transparent,
+          var(--bg2) 20%,
+          var(--bg2) 80%,
+          transparent
+        );
+      }
+
+      .roles-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .roles-header {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .roles-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+      }
+
+      .role-card {
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 28px;
+        transition: transform 0.2s;
+      }
+      .role-card:hover {
+        transform: translateY(-3px);
+      }
+
+      .role-icon {
+        font-size: 32px;
+        margin-bottom: 14px;
+      }
+      .role-title {
+        font-family: "Syne", sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .role-desc {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .role-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 14px;
+      }
+
+      .tag {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 100px;
+        background: rgba(59, 130, 246, 0.1);
+        color: #93c5fd;
+        border: 1px solid rgba(59, 130, 246, 0.2);
+      }
+      .tag.green {
+        background: rgba(16, 185, 129, 0.1);
+        color: #6ee7b7;
+        border-color: rgba(16, 185, 129, 0.2);
+      }
+      .tag.purple {
+        background: rgba(139, 92, 246, 0.1);
+        color: #c4b5fd;
+        border-color: rgba(139, 92, 246, 0.2);
+      }
+      .tag.cyan {
+        background: rgba(6, 182, 212, 0.1);
+        color: #67e8f9;
+        border-color: rgba(6, 182, 212, 0.2);
+      }
+
+      /* ── SCREENSHOT FEATURE ── */
+      .screenshot-feature {
+        padding: 100px 24px;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .sf-row {
+        display: flex;
+        align-items: center;
+        gap: 64px;
+        margin-bottom: 100px;
+      }
+
+      .sf-row:last-child {
+        margin-bottom: 0;
+      }
+
+      .sf-row.reverse {
+        flex-direction: row-reverse;
+      }
+
+      .sf-text {
+        flex: 1;
+      }
+      .sf-visual {
+        flex: 0 0 260px;
+      }
+
+      .sf-visual .phone-frame {
+        max-width: 240px;
+        margin: 0 auto;
+      }
+
+      .sf-num {
+        font-family: "Syne", sans-serif;
+        font-size: 72px;
+        font-weight: 800;
+        line-height: 1;
+        background: linear-gradient(135deg, var(--blue), var(--purple));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        opacity: 0.3;
+        margin-bottom: -10px;
+      }
+
+      .sf-title {
+        font-family: "Syne", sans-serif;
+        font-size: clamp(24px, 3vw, 34px);
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 16px;
+      }
+
+      .sf-desc {
+        font-size: 15px;
+        color: var(--muted);
+        line-height: 1.8;
+        margin-bottom: 24px;
+      }
+
+      .check-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .check-list li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        color: #c8d4f0;
+      }
+
+      .check-list li::before {
+        content: "✓";
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: rgba(16, 185, 129, 0.15);
+        color: var(--green);
+        font-size: 12px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      /* ── EXCEL SECTION ── */
+      .excel-section {
+        padding: 80px 24px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .excel-card {
+        background: linear-gradient(
+          135deg,
+          rgba(16, 185, 129, 0.08),
+          rgba(6, 182, 212, 0.08)
+        );
+        border: 1px solid rgba(16, 185, 129, 0.2);
+        border-radius: 28px;
+        padding: 56px 48px;
+        display: flex;
+        align-items: center;
+        gap: 48px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .excel-card::before {
+        content: "";
+        position: absolute;
+        top: -40px;
+        right: -40px;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(16, 185, 129, 0.15),
+          transparent 70%
+        );
+      }
+
+      .excel-icon {
+        font-size: 72px;
+        flex-shrink: 0;
+        filter: drop-shadow(0 8px 24px rgba(16, 185, 129, 0.3));
+      }
+
+      .excel-title {
+        font-family: "Syne", sans-serif;
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: 12px;
+      }
+
+      .excel-desc {
+        font-size: 15px;
+        color: var(--muted);
+        line-height: 1.7;
+        max-width: 440px;
+      }
+
+      /* ── CTA ── */
+      .cta-section {
+        padding: 120px 24px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cta-glow {
+        position: absolute;
+        width: 600px;
+        height: 400px;
+        border-radius: 50%;
+        background: radial-gradient(
+          ellipse,
+          rgba(139, 92, 246, 0.15),
+          transparent 70%
+        );
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+      }
+
+      .cta-section h2 {
+        font-family: "Syne", sans-serif;
+        font-size: clamp(32px, 5vw, 58px);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        margin-bottom: 20px;
+        position: relative;
+      }
+
+      .cta-section p {
+        font-size: 17px;
+        color: var(--muted);
+        margin-bottom: 44px;
+        position: relative;
+      }
+
+      .cta-btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: linear-gradient(135deg, var(--blue), var(--purple));
+        color: #fff;
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 18px;
+        padding: 20px 44px;
+        border-radius: 16px;
+        text-decoration: none;
+        box-shadow: 0 8px 40px rgba(59, 130, 246, 0.4);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .cta-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 50px rgba(59, 130, 246, 0.5);
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        padding: 40px 24px;
+        text-align: center;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      footer strong {
+        color: var(--text);
+      }
+
+      /* ── ANIMATIONS ── */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 768px) {
+        nav {
+          padding: 16px 20px;
+        }
+        .sf-row,
+        .sf-row.reverse {
+          flex-direction: column;
+          gap: 40px;
+        }
+        .sf-visual {
+          flex: none;
+          width: 100%;
+        }
+        .excel-card {
+          flex-direction: column;
+          text-align: center;
+          padding: 40px 28px;
+        }
+        .stat-item {
+          min-width: 120px;
+        }
+        .stats-bar {
+          border-radius: 16px;
+        }
+        .phone-mockup {
+          width: 160px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <div class="nav-logo">🎓 DavomatGo</div>
+      <a
+        href="https://t.me/texnikumDavomatchisi_bot"
+        target="_blank"
+        class="nav-cta">
+        ✈️ Botni ochish
+      </a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-glow2"></div>
+
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Amudaryo tuman 1-son texnikumi uchun
+      </div>
+
+      <h1>
+        Davomatni boshqarish<br />
+        <span>yangi darajaga</span> chiqdi
+      </h1>
+
+      <p class="hero-sub">
+        QR kod skanerlash, real vaqt statistikasi va Excel eksport — barchasi
+        Telegram ichida, hech qanday qo'shimcha dastur o'rnatmasdan.
+      </p>
+
+      <div class="hero-btns">
+        <a
+          href="https://t.me/texnikumDavomatchisi_bot"
+          target="_blank"
+          class="btn-primary">
+          ✈️ Telegram botni ochish
+        </a>
+        <a href="#features" class="btn-secondary"> Imkoniyatlarni ko'rish → </a>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-item">
+          <div class="stat-num">427</div>
+          <div class="stat-label">Talaba</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">13</div>
+          <div class="stat-label">Guruh</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">6</div>
+          <div class="stat-label">Rol turi</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">24/7</div>
+          <div class="stat-label">Ishlaydi</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHONES SHOWCASE -->
+    <section class="showcase reveal">
+      <div style="text-align: center; margin-bottom: 0">
+        <div class="section-label">Barcha ekranlar</div>
+        <h2 class="section-title">Har bir rol uchun o'z interfeysi</h2>
+        <p class="section-sub" style="margin: 0 auto">
+          Direktor, o'qituvchi yoki talaba — har biri faqat o'ziga kerakli
+          ma'lumotni ko'radi.
+        </p>
+      </div>
+
+      <div class="phone-grid">
+        <div class="phone-mockup">
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <img src="screen-director.png" alt="Direktor paneli" />
+          </div>
+          <div class="phone-label">📊 Direktor paneli</div>
+        </div>
+        <div class="phone-mockup">
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <img src="screen-group.png" alt="Guruh tafsiloti" />
+          </div>
+          <div class="phone-label">👥 Guruh tafsiloti</div>
+        </div>
+        <div class="phone-mockup">
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <img src="screen-analytics.png" alt="Tahlil" />
+          </div>
+          <div class="phone-label">📈 Statistika tahlili</div>
+        </div>
+        <div class="phone-mockup">
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <img src="screen-scanner.png" alt="QR Scanner" />
+          </div>
+          <div class="phone-label">📷 QR Skaner</div>
+        </div>
+        <div class="phone-mockup">
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <img src="screen-profile.png" alt="Talaba profili" />
+          </div>
+          <div class="phone-label">🎓 Talaba profili</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+      <div class="features-header reveal">
+        <div class="section-label">Imkoniyatlar</div>
+        <h2 class="section-title">Nima uchun DavomatGo?</h2>
+        <p class="section-sub" style="margin: 0 auto">
+          Eski qog'oz ro'yxatlar, murakkab dasturlar — bularning hammasi
+          o'tmishda qoldi.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon" style="background: rgba(59, 130, 246, 0.1)">
+            📱
+          </div>
+          <div class="feature-title">Telegram ichida</div>
+          <div class="feature-desc">
+            Hech qanday qo'shimcha ilova o'rnatish shart emas. Telegram bot
+            orqali to'liq ishlaydi — har kim uchun qulay.
+          </div>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon" style="background: rgba(139, 92, 246, 0.1)">
+            ⚡
+          </div>
+          <div class="feature-title">Real vaqt statistikasi</div>
+          <div class="feature-desc">
+            Bugungi davomat, kelganlar soni, foizi — hammasi bir zumda
+            yangilanib turadi. Kutish yo'q.
+          </div>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon" style="background: rgba(6, 182, 212, 0.1)">
+            📷
+          </div>
+          <div class="feature-title">QR kod skanerlash</div>
+          <div class="feature-desc">
+            Talaba telefoni bilan guruh QR kodini skanerlaydi — davomat
+            avtomatik belgilanadi. 3 soniyada!
+          </div>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon" style="background: rgba(16, 185, 129, 0.1)">
+            📊
+          </div>
+          <div class="feature-title">Excel eksport</div>
+          <div class="feature-desc">
+            Istalgan sana oralig'i uchun davomat hisobotini Excel formatida bir
+            tugma bilan yuklab oling.
+          </div>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon" style="background: rgba(245, 158, 11, 0.1)">
+            🔐
+          </div>
+          <div class="feature-title">Rol asosida huquqlar</div>
+          <div class="feature-desc">
+            Direktor, o'rinbosar, kurator, usta o'qituvchi, davomatchi va talaba
+            — har biri faqat o'z sahifasini ko'radi.
+          </div>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon" style="background: rgba(239, 68, 68, 0.1)">
+            ⏰
+          </div>
+          <div class="feature-title">Vaqt nazorati</div>
+          <div class="feature-desc">
+            08:30–13:20 oralig'ida davomat ochiq. Tizim O'zbekiston vaqtida
+            ishlaydi, xatoliklar minimallashtirilgan.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREENSHOT FEATURES -->
+    <section class="screenshot-feature">
+      <div class="sf-row reveal">
+        <div class="sf-text">
+          <div class="sf-num">01</div>
+          <h3 class="sf-title">Direktor hamma narsani nazorat qiladi</h3>
+          <p class="sf-desc">
+            Bugungi davomat foizi, jami talabalar soni, kurslar bo'yicha
+            statistika — barchasi bosh sahifada. Director va uning o'rinbosari
+            uchun to'liq ko'rinish.
+          </p>
+          <ul class="check-list">
+            <li>Bugungi kelganlar soni real vaqtda</li>
+            <li>Kurslar va guruhlar bo'yicha tahlil</li>
+            <li>Excel eksport istalgan vaqtda</li>
+          </ul>
+        </div>
+        <div class="sf-visual">
+          <div class="phone-frame">
+            <img src="screen-director.png" alt="Director view" />
+          </div>
+        </div>
+      </div>
+
+      <div class="sf-row reverse reveal">
+        <div class="sf-text">
+          <div class="sf-num">02</div>
+          <h3 class="sf-title">Chuqur statistika tahlili</h3>
+          <p class="sf-desc">
+            7 kunlik va 30 kunlik davomat grafigi. Eng ko'p va eng kam kelgan
+            kunlar, o'rtacha foiz — barchasi chiroyli grafiklar bilan.
+          </p>
+          <ul class="check-list">
+            <li>Chiziqli grafik — kelganlar dinamikasi</li>
+            <li>Guruhlar bo'yicha foiz taqqoslash</li>
+            <li>Eng faol va passiv kunlarni aniqlash</li>
+          </ul>
+        </div>
+        <div class="sf-visual">
+          <div class="phone-frame">
+            <img src="screen-analytics.png" alt="Analytics" />
+          </div>
+        </div>
+      </div>
+
+      <div class="sf-row reveal">
+        <div class="sf-text">
+          <div class="sf-num">03</div>
+          <h3 class="sf-title">Guruh tafsiloti — kim keldi, kim kelmadi</h3>
+          <p class="sf-desc">
+            Master va kuratorlar o'z guruhlarini ko'radi. Har bir talabaning
+            holati — yashil (keldi), sariq (kutilmoqda), qizil (kelmadi).
+          </p>
+          <ul class="check-list">
+            <li>Talabalar ro'yxati real vaqtda yangilanadi</li>
+            <li>Sana bo'yicha filtrlash imkoniyati</li>
+            <li>QR kod ko'rsatish — sinfxona uchun</li>
+          </ul>
+        </div>
+        <div class="sf-visual">
+          <div class="phone-frame">
+            <img src="screen-group.png" alt="Group detail" />
+          </div>
+        </div>
+      </div>
+
+      <div class="sf-row reverse reveal">
+        <div class="sf-text">
+          <div class="sf-num">04</div>
+          <h3 class="sf-title">Talaba — skanerlaydi va tayyor</h3>
+          <p class="sf-desc">
+            Talaba Telegram botni ochadi, Skaner tugmasini bosadi, sinfxonadagi
+            QR kodni skanerlaydi. Davomat belgilandi. Boshqa hech narsa kerak
+            emas.
+          </p>
+          <ul class="check-list">
+            <li>Faqat 08:30–13:20 oralig'ida ishlaydi</li>
+            <li>Har kuni faqat bir marta scan qilish</li>
+            <li>Profil sahifasida o'z ma'lumotlari</li>
+          </ul>
+        </div>
+        <div class="sf-visual">
+          <div class="phone-frame">
+            <img src="screen-scanner.png" alt="QR Scanner" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXCEL SECTION -->
+    <section class="excel-section reveal">
+      <div class="excel-card">
+        <div class="excel-icon">📊</div>
+        <div>
+          <h3 class="excel-title">Excel eksport — bir tugmada</h3>
+          <p class="excel-desc">
+            Direktor yoki o'rinbosar istalgan sana oralig'ini tanlaydi va
+            <strong>Excel faylni yuklab oladi</strong>. To'liq davomat hisoboti
+            — guruh, talaba, sana, holat, vaqt — hammasi tartibli jadvalda.
+            Hisobot tayyorlash uchun daqiqalar emas, soniyalar kifoya.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROLES -->
+    <section class="roles">
+      <div class="roles-inner">
+        <div class="roles-header reveal">
+          <div class="section-label">Foydalanuvchi rollari</div>
+          <h2 class="section-title">Har kim uchun o'z o'rni</h2>
+          <p class="section-sub" style="margin: 0 auto; max-width: 480px">
+            6 xil rol — har biri faqat o'ziga kerakli imkoniyatlarga ega.
+            Keraksiz ma'lumot — yo'q.
+          </p>
+        </div>
+
+        <div class="roles-grid">
+          <div class="role-card reveal">
+            <div class="role-icon">👨‍💼</div>
+            <div class="role-title">Direktor</div>
+            <div class="role-desc">
+              Barcha guruhlar, talabalar va statistikani ko'radi. Excel eksport
+              qiladi.
+            </div>
+            <div class="role-tags">
+              <span class="tag">Dashboard</span>
+              <span class="tag">Tahlil</span>
+              <span class="tag">Excel</span>
+            </div>
+          </div>
+
+          <div class="role-card reveal">
+            <div class="role-icon">👨‍💼</div>
+            <div class="role-title">Direktor o'rinbosari</div>
+            <div class="role-desc">
+              Direktor bilan bir xil huquqlar. To'liq nazorat va hisobot
+              imkoniyati.
+            </div>
+            <div class="role-tags">
+              <span class="tag">Dashboard</span>
+              <span class="tag">Tahlil</span>
+              <span class="tag">Excel</span>
+            </div>
+          </div>
+
+          <div class="role-card reveal">
+            <div class="role-icon">📋</div>
+            <div class="role-title">Davomatchi</div>
+            <div class="role-desc">
+              Qo'lda talaba ID si kiritib davomat belgilaydi. Guruhlar
+              ro'yxatini ko'radi.
+            </div>
+            <div class="role-tags">
+              <span class="tag cyan">Qo'lda kiritish</span>
+              <span class="tag cyan">Guruhlar</span>
+            </div>
+          </div>
+
+          <div class="role-card reveal">
+            <div class="role-icon">👨‍🏫</div>
+            <div class="role-title">Usta o'qituvchi</div>
+            <div class="role-desc">
+              Faqat o'z guruhlarini ko'radi. QR kodni namoyish etadi. Davomat
+              holatini kuzatadi.
+            </div>
+            <div class="role-tags">
+              <span class="tag purple">O'z guruhlari</span>
+              <span class="tag purple">QR ko'rsatish</span>
+            </div>
+          </div>
+
+          <div class="role-card reveal">
+            <div class="role-icon">👩‍🏫</div>
+            <div class="role-title">Kurator</div>
+            <div class="role-desc">
+              Usta o'qituvchi bilan bir xil. O'z guruhi talabalarini nazorat
+              qiladi.
+            </div>
+            <div class="role-tags">
+              <span class="tag purple">O'z guruhlari</span>
+              <span class="tag purple">QR ko'rsatish</span>
+            </div>
+          </div>
+
+          <div class="role-card reveal">
+            <div class="role-icon">🎓</div>
+            <div class="role-title">Talaba</div>
+            <div class="role-desc">
+              QR skaner orqali davomat qo'yadi. Profil sahifasida o'z
+              ma'lumotlarini ko'radi.
+            </div>
+            <div class="role-tags">
+              <span class="tag green">QR Skaner</span>
+              <span class="tag green">Profil</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <div class="cta-glow"></div>
+      <h2>Hoziroq boshlang 🚀</h2>
+      <p>Telegram botni oching va tizimga kiring. O'rnatish kerak emas.</p>
+      <a
+        href="https://t.me/texnikumDavomatchisi_bot"
+        target="_blank"
+        class="cta-btn">
+        ✈️ @texnikumDavomatchisi_bot
+      </a>
+      <p style="margin-top: 24px; font-size: 13px; color: var(--muted)">
+        © 2025 DavomatGo. Barcha huquqlar himoyalangan.
+      </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <strong>🎓 DavomatGo</strong> — Amudaryo tuman 1-son texnikumi uchun
+      yaratilgan davomat tizimi.
+    </footer>
+
+    <script>
+      // Scroll reveal
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
